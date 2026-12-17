@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { event, speaker } from '../data/event';
+import Sponsors from '../components/Sponsors.astro';
+import SponsorshipLevels from '../components/SponsorshipLevels.astro';
+---
+<Base title={`2027 ${event.name} · ${speaker.name}`} description={`${event.edition} ${event.name} with featured speaker ${speaker.name}, ${event.dateLabel}.`}>
+  <main id="main" class="grid">
+    <section class="c reveal" style="grid-column:span 5;padding:0;min-height:420px">
+      <img src="/images/speaker/bob-portrait.webp" width="450" height="600" alt={speaker.name} style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top" />
+    </section>
+    <section class="c reveal" style="grid-column:span 7">
+      <span class="tag">{event.edition} · {event.theme}</span>
+      <h1 style="margin-top:14px">{speaker.name}</h1>
+      <p style="color:var(--m);margin:12px 0 22px;font-size:18px;line-height:1.6">{speaker.tagline}</p>
+      <a class="btn" href={event.regfox}>Register · {event.ticket} per person</a>
+    </section>
+    <section class="c reveal prose" style="grid-column:span 12">
+      <h2>Meet Bob</h2>
+      <p>{speaker.meet}</p>
+      <h2>Get to know Bob</h2>
+      {speaker.know.map((x) => <p>{x}</p>)}
+    </section>
+    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">When</h2><p>{event.dateLabel}<br />Doors open {event.doors}<br />Program {event.program}</p></section>
+    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">Where</h2><p>{event.venue}<br />{event.address}</p></section>
+    <Sponsors />
+    <SponsorshipLevels />
+    <section class="c reveal" style="grid-column:span 12"><h2 style="font-size:24px">Questions?</h2><p>Contact the committee at <a href={`mailto:${event.contact}`} style="color:var(--a)">{event.contact}</a>. Seating is assigned in the order registrations and payments are received.</p></section>
+  </main>
+  <style>@media(max-width:900px){.grid>section{grid-column:span 12 !important}}</style>
+</Base>

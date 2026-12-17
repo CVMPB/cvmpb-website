@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { event } from '../data/event';
+const { title, description = `${event.edition} ${event.name}, ${event.dateLabel}, Chino, CA.` } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content="/images/speaker/bob-bench.webp" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="cur" aria-hidden="true"></div>
+  <header class="bar">
+    <a href="/" class="brand" aria-label="Chino Valley Mayor's Prayer Breakfast, home"><img src="/images/logo.webp" width="600" height="390" alt="Chino Valley Mayor's Prayer Breakfast" /></a>
+    <nav aria-label="Main" style="display:flex;gap:18px;align-items:center">
+      <a href="/2027/" class="nl">2027</a><a href="/#past" class="nl">Past events</a><a href="/#sponsors" class="nl">Sponsors</a>
+      <a class="btn" href={event.regfox}>Register</a>
+    </nav>
+  </header>
+  <slot />
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-brand">
+        <img src="/images/logo.webp" width="600" height="390" alt="Chino Valley Mayor's Prayer Breakfast" loading="lazy" />
+        <p>{event.edition} {event.name}<br />{event.dateLabel}<br />{event.venue}, {event.address}</p>
+      </div>
+      <nav aria-label="Footer" class="foot-col">
+        <h2>Explore</h2>
+        <a href="/">Home</a><a href="/2027/">2027 event</a><a href="/#sponsors">Sponsors</a><a href={event.regfox}>Register</a>
+      </nav>
+      <nav aria-label="Past events" class="foot-col">
+        <h2>Past events</h2>
+        <a href="/2026/">2026</a><a href="/2025/">2025</a><a href="/2024/">2024</a><a href="/2023/">2023</a><a href="/past-events/photos/">Earlier photos</a>
+      </nav>
+      <div class="foot-col">
+        <h2>Contact</h2>
+        <a href={`mailto:${event.contact}`}>{event.contact}</a>
+        <a href="https://www.instagram.com/cvmayorsbreakfast/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+    <p class="foot-legal"><span>© {new Date().getFullYear()} {event.name} Committee. All rights reserved.</span><span>Website designed and maintained by <a href="https://www.productiveitsolutions.com" target="_blank" rel="noopener noreferrer">Productive IT Solutions</a></span></p>
+  </footer>
+  <style>.brand{display:block;line-height:0}.brand img{height:46px;width:auto}.nl{color:var(--m);text-decoration:none}.nl:hover{color:var(--t)}@media(max-width:600px){.nl{display:none}}</style>
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    gsap.registerPlugin(ScrollTrigger);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cd = document.querySelector('[data-countdown]') as HTMLElement | null;
+    if (cd) {
+      const T = new Date(cd.dataset.countdown!).getTime();
+      const set = () => { const t = Math.max(0, T - Date.now()) / 1000;
+        cd.querySelector('[data-d]')!.textContent = String(Math.floor(t / 86400));
+        cd.querySelector('[data-h]')!.textContent = String(Math.floor(t % 86400 / 3600));
+        cd.querySelector('[data-m]')!.textContent = String(Math.floor(t % 3600 / 60)); };
+      set(); setInterval(set, 30000);
+    }
+    document.querySelectorAll<HTMLElement>('.c').forEach((c) => c.addEventListener('mousemove', (e) => {
+      const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
+    const counters = document.querySelectorAll<HTMLElement>('[data-n]');
+    if (reduce) { counters.forEach((e) => (e.textContent = Number(e.dataset.n).toLocaleString())); }
+    else {
+      gsap.from('.reveal', { y: 50, opacity: 0, scale: 0.96, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.grid', start: 'top 90%' } });
+      gsap.from('.hero h1', { y: 40, opacity: 0, delay: 0.4, duration: 1 });
+      const hi = document.querySelector('#hi'); if (hi) gsap.to(hi, { scale: 1.15, ease: 'none', scrollTrigger: { trigger: '.hero', scrub: true, start: 'top top', end: 'bottom top' } });
+      counters.forEach((e) => { const o = { v: 0 }; gsap.to(o, { v: Number(e.dataset.n), duration: 2, scrollTrigger: { trigger: e, start: 'top 90%' }, onUpdate: () => (e.textContent = Math.round(o.v).toLocaleString()) }); });
+      if (document.querySelector('.logo')) gsap.from('.logo', { y: 30, opacity: 0, stagger: 0.06, duration: 0.7, scrollTrigger: { trigger: '#sponsors', start: 'top 80%' } });
+      if (document.querySelector('.ph a')) gsap.from('.ph a', { y: 40, opacity: 0, stagger: 0.12, scrollTrigger: { trigger: '.ph', start: 'top 90%' } });
+      if (matchMedia('(pointer:fine)').matches) { const q = gsap.quickTo('.cur', 'x', { duration: 0.6 }), w = gsap.quickTo('.cur', 'y', { duration: 0.6 });
+        addEventListener('pointermove', (e) => { q(e.clientX - 180); w(e.clientY - 180); }); }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+# --- PRIVATE SOURCE MATERIAL: never commit ---
+wordpress-export/
+Bob Goff/
+**/unpacked/
+*.tar.gz
+*.sql
+*.eml
+*.pdf
+*.doc
+*.docx
+.tar-extract.log
+rider*
+*rider*
+*contract*
+*invoice*
+*fee*
+
+# --- secrets / env ---
+.env
+.env.*
+*.pem
+*.key
+.netlify/
+
+# --- build / deps ---
+node_modules/
+dist/
+.astro/
+.cache/
+*.log
+
+# --- originals and working copies (large; images are generated) ---
+photo-work/
+originals/
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local-only notes
+PRIVATE-NOTES.md
+design-previews/
+
+# internal project notes (local only)
+CLAUDE.md
+PLAN.md

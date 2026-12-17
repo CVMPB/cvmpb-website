@@ -1,0 +1,16 @@
+---
+import { event, sponsorshipLevels } from '../data/event';
+---
+<section id="sponsorship" class="c opp">
+  <span class="tag">Sponsorship opportunities</span>
+  <h2>Be part of Chino Valley’s most inspiring annual event</h2>
+  <p class="sub">Table location is based on receipt of payment. Questions? Email <a href={`mailto:${event.contact}`}>{event.contact}</a>.</p>
+  <div class="tiers">
+    {sponsorshipLevels.map((l) => <article class="tier">
+      <h3>{l.name} Sponsor</h3>
+      <div class="price">{l.price}</div>
+      <ul>{l.perks.map((p) => <li>{p}</li>)}</ul>
+      <a class="btn" href={event.regfox} target="_blank" rel="noopener noreferrer">Sponsor now</a>
+    </article>)}
+  </div>
+</section>

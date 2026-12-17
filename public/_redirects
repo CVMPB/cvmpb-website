@@ -1,0 +1,24 @@
+# Old WordPress URLs to new pages (Netlify _redirects)
+/speaker                                   /2023/                 301
+/chino-valley-2024-mayor-breakfast         /2024/                 301
+/chino-valley-2025-mayors-prayer-breakfast /2025/                 301
+/chino-valley-2026-mayors-prayer-breakfast /2026/                 301
+/2023-event-photos                         /2023/photos/          301
+/2024-event-photos                         /2024/photos/          301
+/2025-event-photos                         /2025/photos/          301
+/2026-event-photos                         /2026/photos/          301
+/event-photos                              /#past                 301
+/sponsors                                  /#sponsors             301
+/committee                                 /                      301
+/purchase-ticket                           https://cvmpb.regfox.com/2027-chino-valley-mayor-prayer-breakfast 301
+/purchase-tickets                          https://cvmpb.regfox.com/2027-chino-valley-mayor-prayer-breakfast 301
+/blog                                      /                      301
+/hello-world                               /                      301
+/2023/02/03/hello-world                    /                      301
+/2026/06/09/purchase-tickets               https://cvmpb.regfox.com/2027-chino-valley-mayor-prayer-breakfast 301
+/2026/06/09/event-photos                   /#past                 301
+/2026/06/09/sponsors                       /#sponsors             301
+/2026/06/09/committee                      /                      301
+/2026/06/09/*                              /                      301
+/feed                                      /                      301
+/comments/feed                             /                      301

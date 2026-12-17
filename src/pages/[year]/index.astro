@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import years from '../../data/years.json';
+import galleries from '../../data/galleries.json';
+export function getStaticPaths() {
+  return ['2026', '2025', '2024', '2023'].map((year) => ({ params: { year } }));
+}
+const { year } = Astro.params;
+type Vid = { id: string; title: string; by: string };
+const meta: Record<string, { speaker: string; ordinal: string; videos: Vid[] }> = {
+  '2026': { speaker: 'Victor Marx', ordinal: '7th', videos: [{ id: 'cVLnO1YI0-g', title: 'The Victor Marx Story and Testimony', by: 'Victor Marx' }] },
+  '2025': { speaker: 'Riley Gaines', ordinal: '6th', videos: [{ id: 'MgJzLAzbCRA', title: 'Riley Gaines speaks at the 2025 Chino Valley Mayor’s Prayer Breakfast', by: 'NTD' }] },
+  '2024': { speaker: 'Michael Franzese', ordinal: '5th', videos: [{ id: 'oxV2FWhaEQ0', title: '2024 Chino Valley Mayor’s Prayer Breakfast', by: 'NTD' }] },
+  '2023': { speaker: 'Darryl Strawberry', ordinal: '4th', videos: [{ id: 'Kg_z2vsIv2A', title: 'Prayer: Your Weapon of Warfare', by: 'NTD' }] },
+};
+const data = (years as any)[year!];
+const g = (galleries as any)[year!] ?? [];
+type Sp = { n: string; u?: string };
+const sponsors = Object.entries(data.sponsors as Record<string, Sp[]>).filter(([, v]) => v.length);
+const title = `Chino Valley ${year} Mayor’s Prayer Breakfast`;
+---
+<Base title={`${title} · Past events`} description={`${meta[year!].ordinal} annual Chino Valley Mayor’s Prayer Breakfast, featuring ${meta[year!].speaker}.`}>
+  <main id="main" class="grid">
+    <section class="c reveal" style="grid-column:span 4;padding:0;min-height:340px">
+      <img src={`/images/speakers/${year}.webp`} alt={meta[year!].speaker} loading="eager" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%" />
+    </section>
+    <section class="c reveal" style="grid-column:span 8;display:flex;flex-direction:column;justify-content:center">
+      <span class="tag" style="align-self:flex-start">{meta[year!].ordinal} annual · Speaker: {meta[year!].speaker}</span>
+      <h1 style="margin:14px 0 20px">{title}</h1>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">{g.length > 0 && <a class="btn" href={`/${year}/photos/`}>View {g.length} event photos</a>}</div>
+    </section>
+    {meta[year!].videos.map((v) => (
+      <section class="c reveal" style="grid-column:span 12">
+        <h2 style="font-size:24px;margin-bottom:12px">Watch: {v.title}</h2>
+        <div class="vid" data-id={v.id} style="position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000">
+          <button class="vbtn" aria-label={`Play video: ${v.title}`} style="all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#1f2027,#0e0f12)">
+            <span style="text-align:center"><span style="display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--a);color:#1a1205;font-size:34px;margin:0 auto 12px">▶</span><span style="color:var(--m);font-size:14px">Plays on YouTube · {v.by}</span></span>
+          </button>
+        </div>
+      </section>
+    ))}
+    <section class="c reveal prose" style="grid-column:span 12">
+      {(data.blocks as any[]).map((b) =>
+        b.k === 'h' ? <h2>{b.t}</h2> :
+        b.k === 'h3' ? <h3>{b.t}</h3> :
+        b.k === 'meta' ? <p class="meta">{b.t}</p> :
+        b.k === 'quote' ? <blockquote><p>“{b.t}”</p><cite>{b.c}</cite></blockquote> :
+        b.k === 'details' ? <ul class="facts">{b.items.map((i: string) => <li>{i}</li>)}</ul> :
+        b.k === 'list' ? <div class="box"><div class="lbl">{b.t}</div><ul>{b.items.map((i: string) => <li>{i}</li>)}</ul></div> :
+        <p>{b.t}</p>)}
+    </section>
+    {sponsors.length > 0 && <section class="c reveal" style="grid-column:span 12">
+      <h2 style="font-size:26px;margin-bottom:4px">Thank you to our {year} event sponsors</h2>
+      {sponsors.map(([tier, names]) => <><div class="lbl tier">{tier}<span>{names.length}</span></div><ul class="chips">{names.map((n) => <li>{n.u ? <a href={n.u} target="_blank" rel="noopener noreferrer">{n.n}</a> : n.n}</li>)}</ul></>)}
+    </section>}
+    <section class="c reveal" style="grid-column:span 12;display:flex;gap:12px;flex-wrap:wrap">
+      {['2026','2025','2024','2023'].map((y) => <a class="btn" style={y === year ? '' : 'background:#26272e;color:var(--t)'} href={`/${y}/`}>{y}</a>)}
+      <a class="btn" style="background:#26272e;color:var(--t)" href="/2027/">2027</a>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll<HTMLElement>('.vid').forEach((box) => box.querySelector('.vbtn')!.addEventListener('click', () => {
+      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${box.dataset.id}?autoplay=1&rel=0" title="Event video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+    }));
+  </script>
+  <style>@media(max-width:900px){.grid>section{grid-column:span 12 !important}}</style>
+</Base>

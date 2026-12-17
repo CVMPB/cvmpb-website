@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { event, speaker } from '../data/event';
+import Sponsors from '../components/Sponsors.astro';
+import SponsorshipLevels from '../components/SponsorshipLevels.astro';
+import galleries from '../data/galleries.json';
+const years = [2026, 2025, 2024, 2023];
+const pick = (y: number) => (galleries as any)[String(y)][12];
+---
+<Base title={`${event.edition} ${event.name} · ${event.dateLabel}`}>
+  <main id="main" class="grid">
+    <section class="c hero reveal" aria-label="Featured event">
+      <img id="hi" src="/images/speaker/bob-bench.webp" width="1200" height="801" alt={`${speaker.name}, featured speaker`} fetchpriority="high" />
+      <div class="in">
+        <span class="tag">{event.edition} · Featuring {speaker.name}</span>
+        <h1>In God<br />We Trust</h1>
+        <a class="btn" href={event.regfox}>Register · {event.ticket}</a>
+      </div>
+    </section>
+    <section class="c date reveal" aria-label="Date and place">
+      <div style="color:var(--m)">Tuesday, 2027</div>
+      <span class="big" style="display:block">{event.dateShort}</span>
+      <div>{event.venue}<br /><span style="color:var(--m)">{event.address}<br />Doors {event.doors} · Program {event.program}</span></div>
+    </section>
+    <section class="c cd reveal" data-countdown={event.startISO} aria-label="Countdown">
+      <div><strong data-d>0</strong><span>days</span></div><div><strong data-h>0</strong><span>hrs</span></div><div><strong data-m>0</strong><span>min</span></div>
+    </section>
+    <section class="c bio reveal">
+      <span class="tag">Featured speaker</span>
+      <h2 style="margin-top:14px">{speaker.name}</h2>
+      <p>{speaker.tagline}</p>
+      <p style="margin-top:14px"><a href="/2027/" style="color:var(--a)">Event details →</a></p>
+    </section>
+    <div class="c port reveal"><img src="/images/speaker/bob-close.webp" width="1600" height="1067" alt="" loading="lazy" /></div>
+    <section class="c num reveal"><strong data-n={event.guests}>{event.guests.toLocaleString()}</strong><span>+ guests expected</span></section>
+
+    <section id="past" class="c past reveal">
+      <h2>Past breakfasts</h2>
+      <div class="ph">
+        {years.map((y) => <a href={`/${y}/`}><img src={`/images/photos/${y}/t/${pick(y).n}.webp`} width="480" height={Math.round(480 * pick(y).h / pick(y).w)} alt={`${y} event photo`} loading="lazy" /><b>{y}</b></a>)}
+      </div>
+      <p style="margin-top:14px;color:var(--m)">Full galleries: {years.map((y) => <a href={`/${y}/photos/`} style="color:var(--a);margin-right:12px">{y} photos</a>)}<a href="/past-events/photos/" style="color:var(--a)">Past Events</a></p>
+    </section>
+
+    <Sponsors />
+
+    <SponsorshipLevels />
+    <section class="c cta reveal">
+      <h2>Seating is assigned as you register.</h2>
+      <a class="btn" href={event.regfox}>Reserve your seat</a>
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,20 @@
+---
+import { sponsorTiers, inKindSponsors } from '../data/event';
+---
+<section id="sponsors" class="c sp">
+  <h2>Thank you to our 2027 sponsors</h2>
+  {sponsorTiers.map((t) => <>
+    <div class="lbl">{t.tier} sponsors</div>
+    <div class={`logos${t.tier === 'Gold' || t.tier === 'Premium' ? ' gold' : ''}`}>
+      {t.items.map((s) => {
+        const img = <img src={`/images/sponsors/${s.logo}.webp`} alt={s.name} loading="lazy" />;
+        return s.url ? <a class="logo" href={s.url} target="_blank" rel="noopener noreferrer">{img}</a> : <div class="logo">{img}</div>;
+      })}
+    </div>
+  </>)}
+  <div class="lbl">In-kind sponsors</div>
+  <div class="logos">
+    {inKindSponsors.map((s) => <a class="logo" href={s.url} rel="noopener" target="_blank"><img src={`/images/sponsors/${s.logo}.webp`} alt={s.name} loading="lazy" /></a>)}
+  </div>
+  <small>Interested in sponsoring? See <a href="#sponsorship">sponsorship opportunities</a> below.</small>
+</section>

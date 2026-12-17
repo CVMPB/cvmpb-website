@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import galleries from '../../data/galleries.json';
+export function getStaticPaths() {
+  return ['2026', '2025', '2024', '2023', 'past-events'].map((year) => ({ params: { year } }));
+}
+const { year } = Astro.params;
+const items = (galleries as any)[year!] as { n: string; w: number; h: number }[];
+const name = year === 'past-events' ? 'Past Events' : `${year} Event Photos`;
+---
+<Base title={`${name} · Chino Valley Mayor’s Prayer Breakfast`}>
+  <main id="main" style="max-width:1400px;margin:0 auto;padding:24px 3vw">
+    <p><a href={year === 'past-events' ? '/' : `/${year}/`} style="color:var(--a)">← Back</a></p>
+    <h1 style="font-size:clamp(32px,5vw,64px);margin:10px 0 6px">{name}</h1>
+    <p style="color:var(--m);margin-bottom:20px">{items.length} photos</p>
+    <div class="pg">
+      {items.map((p, i) => (
+        <a href={`/images/photos/${year}/${p.n}.webp`} data-i={i} class="pt">
+          <img src={`/images/photos/${year}/t/${p.n}.webp`} width="480" height={Math.round(480 * p.h / p.w)} loading="lazy" decoding="async" alt={`${name}, photo ${i + 1}`} />
+        </a>
+      ))}
+    </div>
+  </main>
+  <div id="lb" hidden role="dialog" aria-label="Photo viewer"><button id="lbx" aria-label="Close">×</button><button id="lbp" aria-label="Previous">‹</button><img id="lbi" alt="" /><button id="lbn" aria-label="Next">›</button></div>
+  <style is:global>
+    .pg{columns:4 240px;column-gap:10px}.pt{display:block;margin-bottom:10px;border-radius:12px;overflow:hidden;background:#1f2027}.pt img{width:100%;height:auto;display:block;transition:transform .5s}.pt:hover img{transform:scale(1.05)}
+    #lb{position:fixed;inset:0;background:#000e;z-index:99;display:grid;place-items:center}#lb[hidden]{display:none}#lbi{max-width:92vw;max-height:90vh}
+    #lb button{position:absolute;background:#ffffff22;color:#fff;border:0;font-size:34px;width:52px;height:52px;border-radius:50%;cursor:pointer}#lbx{top:16px;right:16px}#lbp{left:16px}#lbn{right:16px}
+  </style>
+  <script>
+    import { gsap } from 'gsap';
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.pt')];
+    const lb = document.getElementById('lb')!, img = document.getElementById('lbi') as HTMLImageElement;
+    let cur = 0;
+    const show = (i: number) => { cur = (i + links.length) % links.length; img.src = links[cur].href; gsap.fromTo(img, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.3 }); };
+    links.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); lb.hidden = false; show(i); }));
+    document.getElementById('lbx')!.onclick = () => (lb.hidden = true);
+    document.getElementById('lbp')!.onclick = () => show(cur - 1);
+    document.getElementById('lbn')!.onclick = () => show(cur + 1);
+    addEventListener('keydown', (e) => { if (lb.hidden) return; if (e.key === 'Escape') lb.hidden = true; if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  </script>
+</Base>
