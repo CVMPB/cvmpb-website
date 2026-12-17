@@ -60,3 +60,4 @@ h1{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.04em;margin:1
 .tier h3{font:700 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:var(--a)}.tier .price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:6px 0 14px}
 .tier ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;flex:1}.tier li{color:#c4c6d0;font-size:14.5px;line-height:1.45;padding-left:20px;position:relative}.tier li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--a)}
 .tier .btn{text-align:center;justify-content:center}
+.sp small a,.prose p a{color:var(--a);text-underline-offset:3px}.sp small a:hover,.prose p a:hover{color:#fff}
