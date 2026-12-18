@@ -12,8 +12,9 @@ const pick = (y: number) => (galleries as any)[String(y)][12];
     <section class="c hero reveal" aria-label="Featured event">
       <img id="hi" src="/images/speaker/bob-bench.webp" width="1200" height="801" alt={`${speaker.name}, featured speaker`} fetchpriority="high" />
       <div class="in">
-        <span class="tag">{event.edition} · Featuring {speaker.name}</span>
-        <h1>In God<br />We Trust</h1>
+        <span class="tag">{event.edition} · {event.dateLabel}</span>
+        <h1>Chino Valley<br />Mayor&rsquo;s Prayer Breakfast</h1>
+        <p class="sub">Theme: &ldquo;{event.theme}&rdquo; &middot; Featuring <strong>{speaker.name}</strong></p>
         <a class="btn" href={event.regfox}>Register · {event.ticket}</a>
       </div>
     </section>
