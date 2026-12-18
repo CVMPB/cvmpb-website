@@ -14,7 +14,8 @@ const pick = (y: number) => (galleries as any)[String(y)][12];
       <div class="in">
         <span class="tag">{event.edition} · {event.dateLabel}</span>
         <h1>Chino Valley<br />Mayor&rsquo;s Prayer Breakfast</h1>
-        <p class="sub">Theme: &ldquo;{event.theme}&rdquo; &middot; Featuring <strong>{speaker.name}</strong></p>
+        <p class="sub">Theme: &ldquo;{event.theme}&rdquo;</p>
+        <p class="feat"><span>Keynote speaker</span><strong>{speaker.name}</strong></p>
         <a class="btn" href={event.regfox}>Register · {event.ticket} early bird</a>
         <p class="slogan">{event.slogan}</p>
       </div>
