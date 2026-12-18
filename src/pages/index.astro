@@ -21,7 +21,7 @@ const pick = (y: number) => (galleries as any)[String(y)][12];
     <section class="c date reveal" aria-label="Date and place">
       <div style="color:var(--m)">Tuesday, 2027</div>
       <span class="big" style="display:block">{event.dateShort}</span>
-      <div>{event.venue}<br /><span style="color:var(--m)">{event.address}<br />Doors {event.doors} · Program {event.program}</span></div>
+      <div>{event.venue}<br /><span style="color:var(--m)"><a href={event.map} rel="noopener" target="_blank">{event.address}</a><br />Doors {event.doors} · Program {event.program}</span></div>
     </section>
     <section class="c cd reveal" data-countdown={event.startISO} aria-label="Countdown">
       <div><strong data-d>0</strong><span>days</span></div><div><strong data-h>0</strong><span>hrs</span></div><div><strong data-m>0</strong><span>min</span></div>

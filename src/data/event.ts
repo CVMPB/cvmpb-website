@@ -6,7 +6,8 @@ export const event = {
   dateShort: 'Mar 2',
   startISO: '2027-03-02T05:45:00-08:00',
   venue: 'NFI Building',
-  address: '14701 Yorba Ave, Chino, CA 91710',
+  address: '15913 Mountain Ave, Chino, CA 91708',
+  map: 'https://www.google.com/maps/search/?api=1&query=15913+Mountain+Ave+Chino+CA+91708',
   doors: '5:45 a.m.',
   program: '7:00 to 8:30 a.m.',
   ticket: '$45',
@@ -47,14 +48,8 @@ export const sponsorTiers = [
 
 export const inKindSponsors = [
   { name: 'NFI Industries', logo: 'nfi', url: 'https://www.nfiindustries.com' },
-  { name: 'The Epoch Times', logo: 'epoch-times', url: 'https://www.theepochtimes.com' },
-  { name: 'KBRITE Radio', logo: 'kbrite', url: 'https://www.kbriteradio.com' },
   { name: 'Productive IT Solutions', logo: 'productive-it', url: 'https://www.productiveitsolutions.com' },
-  { name: 'Bobby and Brenda Maleskey Realtors', logo: 'maleskey', url: 'https://www.bobbyandbrenda.realtor' },
   { name: 'Levasis', logo: 'levasis', url: 'https://www.levasis.org' },
-  { name: 'The Lockman Foundation', logo: 'lockman', url: 'https://www.lockman.org' },
-  { name: 'Boys Republic', logo: 'boys-republic', url: 'https://www.boysrepublic.org' },
-  { name: 'Chino Valley Chamber of Commerce', logo: 'chamber', url: 'https://www.chinovalleychamber.com' },
 ];
 
 export const sponsorshipLevels = [

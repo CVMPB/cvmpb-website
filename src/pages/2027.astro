@@ -22,7 +22,7 @@ import SponsorshipLevels from '../components/SponsorshipLevels.astro';
       {speaker.know.map((x) => <p>{x}</p>)}
     </section>
     <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">When</h2><p>{event.dateLabel}<br />Doors open {event.doors}<br />Program {event.program}</p></section>
-    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">Where</h2><p>{event.venue}<br />{event.address}</p></section>
+    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">Where</h2><p>{event.venue}<br /><a href={event.map} rel="noopener" target="_blank">{event.address}</a></p></section>
     <Sponsors />
     <SponsorshipLevels />
     <section class="c reveal" style="grid-column:span 12"><h2 style="font-size:24px">Questions?</h2><p>Contact the committee at <a href={`mailto:${event.contact}`} style="color:var(--a)">{event.contact}</a>. Seating is assigned in the order registrations and payments are received.</p></section>
