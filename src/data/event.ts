@@ -35,10 +35,10 @@ export const sponsorTiers = [
     { name: 'Farmers Insurance, Peter Pirritano', logo: 'farmers', url: 'https://agents.farmers.com/ca/hacienda-hts/peter-pirritano/' },
   ] },
   { tier: 'Gold', items: [
-    { name: 'The Yireh Church', logo: 'yireh-church' },
     { name: 'Steve Elie, Inland Empire Utilities Agency', logo: 'steve-elie' },
     { name: 'Majestic Realty', logo: 'majestic', url: 'https://www.majesticrealty.com/' },
     { name: 'Salem Christian Homes', logo: 'salem', url: 'https://www.salemchristianhomes.org/' },
+    { name: 'The Yireh Church', logo: 'yireh-church' },
     { name: 'Los Serranos Golf Club', logo: 'los-serranos', url: 'https://losserranoscountryclub.com/' },
     { name: 'Good Shephard Presbyterian Church', logo: 'good-shephard', url: 'https://www.gspcem.net/' },
   ] },
