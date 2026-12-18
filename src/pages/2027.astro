@@ -14,6 +14,7 @@ import SponsorshipLevels from '../components/SponsorshipLevels.astro';
       <h1 style="margin-top:14px">{speaker.name}</h1>
       <p style="color:var(--m);margin:12px 0 22px;font-size:18px;line-height:1.6">{speaker.tagline}</p>
       <a class="btn" href={event.regfox}>Register · {event.ticket} per person</a>
+      <p class="slogan">{event.slogan}</p>
     </section>
     <section class="c reveal prose" style="grid-column:span 12">
       <h2>Meet Bob</h2>
@@ -21,7 +22,7 @@ import SponsorshipLevels from '../components/SponsorshipLevels.astro';
       <h2>Get to know Bob</h2>
       {speaker.know.map((x) => <p>{x}</p>)}
     </section>
-    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">When</h2><p>{event.dateLabel}<br />Doors open {event.doors}<br />Program {event.program}</p></section>
+    <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">When</h2><p>{event.dateLabel}<br />Registration {event.registration}<br />Food service starts {event.food}<br />Program starts {event.program}<br />No entries after {event.noEntry}</p><p style="margin-top:12px">Early bird pre-sale through {event.earlyBird.until}: {event.earlyBird.ticket} per ticket &amp; {event.earlyBird.table} per table. Starting {event.earlyBird.then}: {event.earlyBird.ticketAfter} per ticket &amp; {event.earlyBird.tableAfter} per table.</p></section>
     <section class="c reveal" style="grid-column:span 6"><h2 style="font-size:24px">Where</h2><p>{event.venue}<br /><a href={event.map} rel="noopener" target="_blank">{event.address}</a></p></section>
     <Sponsors />
     <SponsorshipLevels />

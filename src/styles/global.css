@@ -62,3 +62,4 @@ h1{font-size:clamp(40px,6vw,88px);line-height:.95;letter-spacing:-.04em;margin:1
 .tier .btn{text-align:center;justify-content:center}
 .sp small a,.prose p a{color:var(--a);text-underline-offset:3px}.sp small a:hover,.prose p a:hover{color:#fff}
 .hero h1{font-size:clamp(34px,5vw,66px);line-height:1;margin:14px 0 12px}.hero .sub{font-size:clamp(16px,1.8vw,21px);color:#e6e7ee;margin:0 0 22px}.hero .sub strong{color:var(--a)}.brand img{height:56px}@media(max-width:800px){.brand img{height:44px}}
+.slogan{margin:16px 0 0;color:var(--a);font-weight:800;letter-spacing:.14em;font-size:clamp(14px,1.6vw,18px)}
