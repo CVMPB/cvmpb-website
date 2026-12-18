@@ -52,9 +52,9 @@ export const sponsorTiers = [
 
 export const inKindSponsors = [
   { name: 'NFI Industries', logo: 'nfi', url: 'https://www.nfiindustries.com' },
-  { name: 'The Epoch Times', logo: 'epoch-times', url: 'https://www.theepochtimes.com' },
   { name: 'Productive IT Solutions', logo: 'productive-it', url: 'https://www.productiveitsolutions.com' },
   { name: 'Levasis', logo: 'levasis', url: 'https://www.levasis.org' },
+  { name: 'The Epoch Times', logo: 'epoch-times', url: 'https://www.theepochtimes.com' },
 ];
 
 export const sponsorshipLevels = [
