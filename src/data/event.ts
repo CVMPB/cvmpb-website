@@ -31,14 +31,16 @@ export const sponsorTiers = [
   { tier: 'Platinum', items: [
     { name: 'Lillestrand Leadership Consulting', logo: 'lillestrand', url: 'http://www.lillestrand.com' },
     { name: 'America\u2019s Christian Credit Union', logo: 'accu', url: 'https://americaschristiancu.com' },
+    { name: 'Chino Valley Fire District', logo: 'fire-district', url: 'https://chinovalleyfire.org/' },
+    { name: 'Farmers Insurance, Peter Pirritano', logo: 'farmers', url: 'https://agents.farmers.com/ca/hacienda-hts/peter-pirritano/' },
   ] },
   { tier: 'Gold', items: [
     { name: 'The Yireh Church', logo: 'yireh-church' },
     { name: 'Steve Elie, Inland Empire Utilities Agency', logo: 'steve-elie' },
-    { name: 'Farmers Insurance, Peter Pirritano', logo: 'farmers', url: 'https://agents.farmers.com/ca/hacienda-hts/peter-pirritano/' },
     { name: 'Majestic Realty', logo: 'majestic', url: 'https://www.majesticrealty.com/' },
     { name: 'Salem Christian Homes', logo: 'salem', url: 'https://www.salemchristianhomes.org/' },
     { name: 'Los Serranos Golf Club', logo: 'los-serranos', url: 'https://losserranoscountryclub.com/' },
+    { name: 'Good Shephard Presbyterian Church', logo: 'good-shephard', url: 'https://www.gspcem.net/' },
   ] },
   { tier: 'Silver', items: [{ name: 'River\u2019s Edge Ranch', logo: 'rivers-edge', url: 'https://www.theriversedgeranch.org/' }] },
 ] as { tier: string; items: { name: string; logo?: string; url?: string }[] }[];
