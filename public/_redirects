@@ -1,5 +1,5 @@
-# Old WordPress URLs to new pages (Netlify _redirects)
-/speaker                                   /2023/                 301
+https://cvmpb-website.netlify.app/*      https://cvmayorsbreakfast.com/:splat  301!
+/speaker                                   /                      301
 /chino-valley-2024-mayor-breakfast         /2024/                 301
 /chino-valley-2025-mayors-prayer-breakfast /2025/                 301
 /chino-valley-2026-mayors-prayer-breakfast /2026/                 301
