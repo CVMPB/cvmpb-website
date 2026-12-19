@@ -47,7 +47,10 @@ export const sponsorTiers = [
     { name: 'The Yireh Church', logo: 'yireh-church' },
     { name: 'Good Shephard Presbyterian Church', logo: 'good-shephard', url: 'https://www.gspcem.net/' },
   ] },
-  { tier: 'Silver', items: [{ name: 'River\u2019s Edge Ranch', logo: 'rivers-edge', url: 'https://www.theriversedgeranch.org/' }] },
+  { tier: 'Silver', items: [
+    { name: 'River\u2019s Edge Ranch', logo: 'rivers-edge', url: 'https://www.theriversedgeranch.org/' },
+    { name: 'Domestic Diesel & Auto Service', logo: 'domestic-diesel', url: 'https://domesticdiesel.com/' },
+  ] },
 ] as { tier: string; items: { name: string; logo?: string; url?: string }[] }[];
 
 export const inKindSponsors = [
